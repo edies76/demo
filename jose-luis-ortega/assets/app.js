@@ -4,6 +4,16 @@
  menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.querySelector('span').textContent=open?'×':'☰'});
  const search=document.querySelector('#service-search'),filters=[...document.querySelectorAll('[data-filter]')],items=[...document.querySelectorAll('.practice-list article')];
  if(search){let selected='todos';const update=()=>{const q=search.value.trim().toLocaleLowerCase('es');let count=0;items.forEach(item=>{const visible=(selected==='todos'||item.dataset.category===selected)&&item.textContent.toLocaleLowerCase('es').includes(q);item.hidden=!visible;if(visible)count++});document.querySelector('#empty-services').hidden=count>0};search.addEventListener('input',update);filters.forEach(btn=>btn.addEventListener('click',()=>{selected=btn.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===btn));update()}))}
+ const hero=document.querySelector('.hero-track'),video=document.querySelector('.hero-video');
+ if(hero&&video){
+  const desktop=matchMedia('(min-width: 1024px)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let frame=0,last=0,progress=0;
+  const target=()=>{const rect=hero.getBoundingClientRect();return Math.max(0,Math.min(1,-rect.top/Math.max(1,hero.offsetHeight-innerHeight)))};
+  const tick=now=>{frame=0;if(!desktop.matches||reduced.matches)return;const delta=last?Math.min((now-last)/500,1):0;last=now;const goal=target();progress+=(goal-progress)*delta;if(Number.isFinite(video.duration)&&video.duration>0){const t=Math.min(video.duration-.001,Math.max(0,progress*video.duration));if(Math.abs(video.currentTime-t)>.015)video.currentTime=t}if(Math.abs(goal-progress)>.0001)frame=requestAnimationFrame(tick);else last=0};
+  const update=()=>{if(desktop.matches&&!reduced.matches&&!frame)frame=requestAnimationFrame(tick)};
+  const configure=()=>{if(frame)cancelAnimationFrame(frame);frame=0;last=0;if(reduced.matches){video.pause();video.removeAttribute('autoplay');video.loop=false}else if(desktop.matches){video.pause();video.removeAttribute('autoplay');video.loop=false;update()}else{video.loop=true;video.autoplay=true;video.play().catch(()=>{})}};
+  addEventListener('scroll',update,{passive:true});addEventListener('resize',update,{passive:true});video.addEventListener('loadedmetadata',update);desktop.addEventListener('change',configure);reduced.addEventListener('change',configure);configure();
+ }
  const form=document.querySelector('#booking-form');if(!form)return;
  const key='jlo-consulta-draft',steps=[...document.querySelectorAll('.step')],error=document.querySelector('.form-error'),confirmation=document.querySelector('#confirmation');let current=1;
  const fields=[...form.elements].filter(el=>el.name);const load=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}};const saved=load();fields.forEach(el=>{if(saved[el.name]!==undefined){if(el.type==='checkbox')el.checked=saved[el.name];else el.value=saved[el.name]}});const area=new URLSearchParams(location.search).get('area');if(area&&[...form.area.options].some(o=>o.value===area))form.area.value=area;
