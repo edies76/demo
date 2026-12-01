@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153c3b">
+  <meta name="description" content="Diez prototipos web interactivos para negocios de Santa Marta, creados por Edigarlos Vasquez.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Edigarlos Vasquez — Prototipos digitales para Santa Marta</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f0e7;
+      --paper-deep: #e9e5d9;
+      --ink: #172b29;
+      --muted: #61706a;
+      --ocean: #153c3b;
+      --ocean-light: #285c58;
+      --foam: #e7eee8;
+      --coral: #d98160;
+      --line: rgba(23, 43, 41, .16);
+      --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
+      --content: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.55 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { color: inherit; font: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(var(--content), calc(100% - 64px)); margin-inline: auto; }
+
+    .site-header {
+      position: relative;
+      z-index: 2;
+      background: var(--ocean);
+      color: #f4f0e7;
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid rgba(244, 240, 231, .18);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(244, 240, 231, .55);
+      border-radius: 50%;
+      color: #f5c6a5;
+      font: 16px/1 var(--serif);
+      letter-spacing: -.04em;
+    }
+    .brand-name { display: grid; line-height: 1.15; }
+    .brand-name strong { font-size: 14px; font-weight: 650; letter-spacing: .025em; }
+    .brand-name small { margin-top: 4px; color: rgba(244, 240, 231, .66); font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
+    .nav-note { color: rgba(244, 240, 231, .77); font-size: 13px; letter-spacing: .035em; }
+    .nav-link {
+      padding: 10px 0 10px 16px;
+      color: #f4f0e7;
+      font-size: 13px;
+      font-weight: 650;
+      text-decoration: none;
+      border-bottom: 1px solid var(--coral);
+      transition: color .2s ease, border-color .2s ease;
+    }
+    .nav-link:hover { color: #f5c6a5; border-color: #f5c6a5; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 80% 75%, rgba(74, 117, 100, .34), transparent 38%),
+        linear-gradient(118deg, #153c3b 8%, #183f3d 58%, #214947 100%);
+      color: #f4f0e7;
+    }
+    .hero::before {
+      position: absolute;
+      content: "";
+      width: 510px;
+      height: 510px;
+      right: -140px;
+      top: -270px;
+      border: 1px solid rgba(243, 240, 231, .13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 46px rgba(243, 240, 231, .025), 0 0 0 92px rgba(243, 240, 231, .025);
+      pointer-events: none;
+    }
+    .hero-inner {
+      min-height: 506px;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      align-items: center;
+      gap: 58px;
+      padding-block: 54px 66px;
+    }
+    .eyebrow, .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0;
+      color: #f1bd99;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .section-kicker::before {
+      width: 25px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+      opacity: .8;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 620px;
+      margin: 24px 0 18px;
+      font: 400 clamp(3.2rem, 6vw, 5.35rem)/.99 var(--serif);
+      letter-spacing: -.055em;
+    }
+    h1 em { color: #edaa82; font-weight: 400; }
+    .hero-copy {
+      max-width: 490px;
+      margin-bottom: 29px;
+      color: rgba(244, 240, 231, .79);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 25px; flex-wrap: wrap; }
+    .button-primary {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      background: #f3e9d7;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .button-primary:hover { background: #f5c6a5; transform: translateY(-2px); }
+    .hero-meta { color: rgba(244, 240, 231, .64); font-size: 12px; letter-spacing: .07em; text-transform: uppercase; }
+
+    .preview-scene {
+      position: relative;
+      min-height: 360px;
+      isolation: isolate;
+    }
+    .preview-scene::before {
+      position: absolute;
+      z-index: -1;
+      inset: 9% 8% 5% 11%;
+      content: "";
+      border-radius: 48% 52% 44% 56% / 52% 42% 58% 48%;
+      background: #c49b70;
+      transform: rotate(-8deg);
+      opacity: .88;
+    }
+    .preview-scene::after {
+      position: absolute;
+      z-index: -1;
+      width: 130px;
+      height: 130px;
+      right: 3%;
+      bottom: 0;
+      content: "";
+      border: 1px solid rgba(244, 240, 231, .5);
+      border-radius: 50%;
+    }
+    .preview-label {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 94px;
+      height: 94px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(244, 240, 231, .62);
+      border-radius: 50%;
+      color: #f4f0e7;
+      font: italic 15px/1.2 var(--serif);
+      text-align: center;
+      transform: rotate(9deg);
+    }
+    .preview-window {
+      position: absolute;
+      overflow: hidden;
+      border: 5px solid rgba(244, 240, 231, .9);
+      background: #f2eee5;
+      box-shadow: 0 24px 60px rgba(4, 20, 20, .28);
+    }
+    .preview-window img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .preview-window--large { width: 78%; height: 260px; top: 48px; left: 5%; transform: rotate(-4deg); }
+    .preview-window--small { width: 46%; height: 165px; right: 1%; bottom: 22px; border-width: 4px; transform: rotate(5deg); }
+    .preview-stamp {
+      position: absolute;
+      bottom: 7px;
+      left: 2%;
+      color: rgba(244, 240, 231, .78);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    main { padding-bottom: 88px; }
+    .projects { padding-top: 74px; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-kicker { color: #98704f; }
+    .section-head h2 {
+      margin: 12px 0 0;
+      font: 400 clamp(2.1rem, 4vw, 3.4rem)/1.06 var(--serif);
+      letter-spacing: -.04em;
+    }
+    .section-count {
+      padding-bottom: 7px;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .section-count strong { color: var(--ink); font: 400 30px/1 var(--serif); }
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 20px 0 22px;
+      scrollbar-width: thin;
+    }
+    .filter {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: #465a54;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 650;
+      transition: color .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .filter:hover { border-color: var(--ocean); color: var(--ocean); }
+    .filter[aria-pressed="true"] { border-color: var(--ocean); background: var(--ocean); color: #f4f0e7; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 28px; }
+    .project-card { min-width: 0; animation: arrive .28s ease both; }
+    .project-card[hidden] { display: none; }
+    @keyframes arrive { from { opacity: .5; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .project-image-link {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #d4d5ca;
+      outline-offset: 5px;
+    }
+    .project-image-link::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(180deg, rgba(11, 23, 23, .02), rgba(11, 23, 23, .13));
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    .project-image-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform .5s cubic-bezier(.2,.7,.2,1);
+    }
+    .project-card:hover .project-image-link img, .project-image-link:focus-visible img { transform: scale(1.025); }
+    .project-card:hover .project-image-link::after { opacity: .65; }
+    .project-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin: 20px 0 9px;
+    }
+    .project-category {
+      color: #91704f;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .project-location { color: #75827a; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+    .project-card h3 {
+      margin: 0 0 9px;
+      font: 400 clamp(1.5rem, 2.6vw, 2rem)/1.08 var(--serif);
+      letter-spacing: -.03em;
+    }
+    .project-description {
+      max-width: 560px;
+      min-height: 3.2em;
+      margin: 0;
+      color: #53615c;
+      font-size: 14px;
+      line-height: 1.62;
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 15px;
+      color: var(--ocean);
+      font-size: 13px;
+      font-weight: 750;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(21, 60, 59, .38);
+      padding-bottom: 4px;
+      transition: gap .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .project-link:hover { color: #a9513e; border-color: #a9513e; }
+    .no-results { display: none; margin: 22px 0; color: var(--muted); }
+    .no-results.visible { display: block; }
+
+    .note-band {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      margin-top: 82px;
+      padding: 25px 28px;
+      border-left: 3px solid var(--coral);
+      background: var(--paper-deep);
+    }
+    .note-band p { max-width: 760px; margin: 0; color: #485c55; font-size: 14px; }
+    .note-mark { color: #9b7552; font: italic 20px var(--serif); white-space: nowrap; }
+
+    .site-footer { background: #122f2e; color: #f1eee5; }
+    .footer-inner {
+      min-height: 174px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      padding-block: 35px;
+    }
+    .footer-title { margin: 0 0 9px; font: 400 25px/1.1 var(--serif); }
+    .footer-role { margin: 0; color: rgba(241, 238, 229, .68); font-size: 13px; }
+    .footer-contact { color: rgba(241, 238, 229, .86); font-size: 13px; line-height: 1.9; text-align: right; }
+    .footer-contact p { margin: 0; }
+    .footer-contact span { color: #e6aa82; }
+
+    :focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr .88fr; gap: 24px; min-height: 460px; }
+      .preview-scene { min-height: 310px; }
+      .preview-window--large { height: 220px; }
+      .preview-window--small { height: 135px; }
+      .project-grid { gap: 42px 22px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 40px, var(--content)); }
+      .nav { min-height: 68px; }
+      .nav-note { display: none; }
+      .nav-link { padding-left: 0; }
+      .hero-inner { min-height: auto; grid-template-columns: 1fr; gap: 15px; padding-block: 56px 47px; }
+      h1 { max-width: 540px; font-size: clamp(3.25rem, 14vw, 5rem); }
+      .hero-copy { max-width: 520px; font-size: 16px; }
+      .preview-scene { width: min(100%, 480px); min-height: 284px; margin: 8px auto 0; }
+      .preview-window--large { width: 77%; height: 205px; top: 35px; }
+      .preview-window--small { width: 43%; height: 130px; bottom: 11px; }
+      .preview-label { width: 76px; height: 76px; font-size: 12px; }
+      .preview-stamp { bottom: -2px; left: 0; }
+      .projects { padding-top: 53px; }
+      .section-head { align-items: end; }
+      .section-head h2 { font-size: 2.55rem; }
+      .section-count { font-size: 11px; }
+      .section-count strong { font-size: 25px; }
+      .project-grid { grid-template-columns: 1fr; gap: 39px; }
+      .project-description { min-height: 0; font-size: 15px; }
+      .note-band { grid-template-columns: 1fr; gap: 10px; margin-top: 55px; padding: 21px; }
+      .note-mark { font-size: 17px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 22px; }
+      .footer-contact { text-align: left; }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 32px); }
+      .brand-name strong { font-size: 13px; }
+      .brand-name small { font-size: 9px; }
+      .nav-link { font-size: 12px; }
+      .hero-actions { gap: 17px; }
+      .hero-meta { font-size: 10px; }
+      .project-topline { align-items: flex-start; flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Edigarlos Vasquez, inicio">
+        <span class="brand-mark" aria-hidden="true">EV</span>
+        <span class="brand-name"><strong>Edigarlos Vasquez</strong><small>Desarrollo digital</small></span>
+      </a>
+      <span class="nav-note">Santa Marta · Colombia</span>
+      <a class="nav-link" href="#proyectos">Ver proyectos</a>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-content">
+        <p class="eyebrow">Portafolio · Santa Marta, Colombia</p>
+        <h1 id="hero-title">Lo local merece una gran <em>experiencia digital.</em></h1>
+        <p class="hero-copy">Diez prototipos interactivos para negocios de la ciudad: ideas para explorar, reservar, descubrir y decidir mejor.</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="#proyectos">Explorar prototipos</a>
+          <span class="hero-meta">Full-Stack Developer y AI Builder</span>
+        </div>
+      </div>
+      <div class="preview-scene" aria-label="Muestra visual de los prototipos">
+        <div class="preview-window preview-window--large"><img src="screenshots/artesanal-restobar.jpg" alt="Vista del prototipo de Artesanal Restobar"></div>
+        <div class="preview-window preview-window--small"><img src="screenshots/hotel-abitti.jpg" alt="Vista del prototipo de Hotel Abitti"></div>
+        <span class="preview-label" aria-hidden="true">Hecho para<br>el Caribe</span>
+        <span class="preview-stamp">Diseño · producto · código</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="projects wrap" id="proyectos" aria-labelledby="projects-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Selección de proyectos</p>
+          <h2 id="projects-title">Ideas en movimiento.</h2>
+        </div>
+        <div class="section-count"><strong>10</strong> prototipos interactivos</div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar prototipos por sector">
+        <button class="filter" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button class="filter" type="button" data-filter="gastronomia" aria-pressed="false">Gastronomía</button>
+        <button class="filter" type="button" data-filter="hospitalidad" aria-pressed="false">Hospitalidad</button>
+        <button class="filter" type="button" data-filter="inmobiliario" aria-pressed="false">Inmobiliario</button>
+        <button class="filter" type="button" data-filter="construccion" aria-pressed="false">Construcción</button>
+        <button class="filter" type="button" data-filter="salud" aria-pressed="false">Salud</button>
+        <button class="filter" type="button" data-filter="juridico" aria-pressed="false">Jurídico</button>
+      </div>
+
+      <div class="project-grid" id="project-grid">
+        <article class="project-card" data-category="gastronomia">
+          <a class="project-image-link" href="./artesanal-restobar/" aria-label="Abrir prototipo de Artesanal Restobar"><img src="screenshots/artesanal-restobar.jpg" alt="Página de inicio del prototipo de Artesanal Restobar" width="1280" height="800"></a>
+          <div class="project-topline"><span class="project-category">Gastronomía</span><span class="project-location">Centro Histórico</span></div>
+          <h3>Artesanal Restobar</h3>
+          <p class="project-description">Restobar de pizzas, cervezas y cócteles artesanales en el Centro Histórico. Carta filtrable, reserva de mesa y cotización de eventos con WhatsApp real (se corrigió el número de prueba).</p>
+          <a class="project-link" href="./artesanal-restobar/">Ver prototipo</a>
+        </article>
+
+        <article class="project-card" data-category="inmobiliario">
+          <a class="project-image-link" href="./santa-marta-inmobiliaria/" aria-label="Abrir prototipo de Santa Marta Inmobiliaria"><img src="screenshots/santa-marta-inmobiliaria.jpg" alt="Página de inicio del prototipo de Santa Marta Inmobiliaria S.A.S." width="1280" height="800"></a>
+          <div class="project-topline"><span class="project-category">Inmobiliario</span><span class="project-location">Santa Marta</span></div>
+          <h3>Santa Marta Inmobiliaria S.A.S.</h3>
+          <p class="project-description">Portal inmobiliario que reemplaza el buscador roto con etiquetas de plantilla. Búsqueda, filtros y agendamiento de visitas.</p>
+          <a class="project-link" href="./santa-marta-inmobiliaria/">Ver prototipo</a>
+        </article>
+
+        <article class="project-card" data-category="hospitalidad">
+          <a class="project-image-link" href="./la-solera-del-pozo/" aria-label="Abrir prototipo de Hotel & Boutique La Solera del Pozo"><img src="screenshots/la-solera-del-pozo.jpg" alt="Página de inicio del prototipo de Hotel & Boutique La Solera del Pozo" width="1280" height="800"></a>
+          <div class="project-topline"><span class="project-category">Hospitalidad</span><span class="project-location">Centro Histórico</span></div>
+          <h3>Hotel &amp; Boutique La Solera del Pozo</h3>
+          <p class="project-description">Hotel boutique en el Centro Histórico, sin avisos de coronavirus. Comparación de habitaciones, estimador COP/USD y solicitud de reserva.</p>
+          <a class="project-link" href="./la-solera-del-pozo/">Ver prototipo</a>
+        </article>
+
+        <article class="project-card" data-category="salud">
+          <a class="project-image-link" href="./clinica-ident/" aria-label="Abrir prototipo de Clínica Odontológica Ident"><img src="screenshots/clinica-ident.jpg" alt="Página de inicio del prototipo de Clínica Odontológica Ident" width="1280" height="800"></a>
+          <div class="project-topline"><span class="project-category">Salud</span><span class="project-location">Santa Marta</span></div>
+          <h3>Clínica Odontológica Ident</h3>
+          <p class="project-description">Clínica dental de alta confianza. Catálogo de tratamientos y agenda en línea con horarios reales y confirmación por WhatsApp.</p>
+          <a class="project-link" href="./clinica-ident/">Ver prototipo</a>
+        </article>
+
+        <article class="project-card" data-category="construccion">
+          <a class="project-image-link" href="./rmbi-constructora/" aria-label="Abrir prototipo de RMBI Constructora"><img src="screenshots/rmbi-constructora.jpg" alt="Página de inicio del prototipo de RMBI Constructora" width="1280" height="800"></a>
+          <div class="project-topline"><span class="project-category">Construcción</span><span class="project-location">Santa Marta</span></div>
+          <h3>RMBI Constructora</h3>
+          <p class="project-description">Constructora y desarrolladora. Reemplaza el texto de casino en inglés de su portada. Portafolio de proyectos, inventario en venta y solicitud de visita o videollamada. Rutas: inicio, proyectos, inmuebles, nosotros, visita.</p>
+          <a class="project-link" href="./rmbi-constructora/">Ver prototipo</a>
+        </article>
+
+        <article class="project-card" data-category="inmobiliario">
+          <a class="project-image-link" href="./caribe-inmobiliario/" aria-label="Abrir prototipo de Caribe Inmobiliario"><img src="screenshots/caribe-inmobiliario.jpg" alt="Página de inicio del prototipo de Caribe Inmobiliario" width="1280" height="800"></a>
+          <div class="project-topline"><span class="project-category">Inmobiliario</span><span class="project-location">El Rodadero</span></div>
+          <h3>Caribe Inmobiliario</h3>
+          <p class="project-description">Inmobiliaria del Rodadero. Mapa y buscador que sí funcionan (adiós a “Cargando el mapa…” y al vacío falso). Fichas, favoritos y solicitud de visita. Rutas: inicio, inmuebles, servicios, oportunidades, estancias, nosotros, contacto.</p>
+          <a class="project-link" href="./caribe-inmobiliario/">Ver prototipo</a>
+        </article>
+
+        <article class="project-card" data-category="hospitalidad">
+          <a class="project-image-link" href="./hotel-abitti/" aria-label="Abrir prototipo de Hotel Abitti en Taganga"><img src="screenshots/hotel-abitti.jpg" alt="Página de inicio del prototipo de Hotel Abitti" width="1280" height="800"></a>
+          <div class="project-topline"><span class="project-category">Hospitalidad</span><span class="project-location">Taganga</span></div>
+          <h3>Hotel Abitti (Taganga)</h3>
+          <p class="project-description">Hotel frente a la bahía de Taganga. Habitaciones y suites, experiencias, y un flujo real de reserva con fechas, planes de alimentación y totales en vivo. Dirección principal unificada.</p>
+          <a class="project-link" href="./hotel-abitti/">Ver prototipo</a>
+        </article>
+
+        <article class="project-card" data-category="juridico">
+          <a class="project-image-link" href="./jose-luis-ortega/" aria-label="Abrir prototipo de José Luis Ortega y Asociados"><img src="screenshots/jose-luis-ortega.jpg" alt="Página de inicio del prototipo de José Luis Ortega & Asociados" width="1280" height="800"></a>
+          <div class="project-topline"><span class="project-category">Jurídico</span><span class="project-location">Santa Marta</span></div>
+          <h3>José Luis Ortega &amp; Asociados</h3>
+          <p class="project-description">Firma de abogados. Contadores reales (13+ años, 500+ personas), sin nombres de plantilla en inglés, y agenda de consulta gratuita de 30 minutos.</p>
+          <a class="project-link" href="./jose-luis-ortega/">Ver prototipo</a>
+        </article>
+
+        <article class="project-card" data-category="construccion">
+          <a class="project-image-link" href="./constructora-java/" aria-label="Abrir prototipo de Constructora Java S.A.S."><img src="screenshots/constructora-java.jpg" alt="Página de inicio del prototipo de Constructora Java S.A.S." width="1280" height="800"></a>
+          <div class="project-topline"><span class="project-category">Construcción</span><span class="project-location">Santa Marta</span></div>
+          <h3>Constructora Java S.A.S.</h3>
+          <p class="project-description">Constructora con 12 años en Santa Marta. Catálogo de proyectos (Verona Beach, Baltimore, Jardín de Santana y obras entregadas), precios de referencia claros, simulador de cuotas y cotización con un asesor.</p>
+          <a class="project-link" href="./constructora-java/">Ver prototipo</a>
+        </article>
+
+        <article class="project-card" data-category="hospitalidad">
+          <a class="project-image-link" href="./la-casa-de-felipe/" aria-label="Abrir prototipo de La Casa de Felipe en Taganga"><img src="screenshots/la-casa-de-felipe.jpg" alt="Página de inicio del prototipo de La Casa de Felipe" width="1280" height="800"></a>
+          <div class="project-topline"><span class="project-category">Hospitalidad</span><span class="project-location">Taganga</span></div>
+          <h3>La Casa de Felipe (Taganga)</h3>
+          <p class="project-description">Hotel/hostal en Taganga. Las 10 fichas de habitación completas (incluida la Suite), estimador de tarifas y fechas, y reserva directa por WhatsApp.</p>
+          <a class="project-link" href="./la-casa-de-felipe/">Ver prototipo</a>
+        </article>
+      </div>
+      <p class="no-results" id="no-results" aria-live="polite">No hay prototipos para este sector.</p>
+
+      <aside class="note-band">
+        <p>Estos son prototipos interactivos preparados para demostrar propuestas de rediseño. No son los sitios oficiales de los negocios.</p>
+        <span class="note-mark">Santa Marta, con otra mirada.</span>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-title">Edigarlos Vasquez</p>
+        <p class="footer-role">Full-Stack Developer y AI Builder · Santa Marta</p>
+      </div>
+      <div class="footer-contact" aria-label="Datos de contacto">
+        <p><span>Prototipos interactivos preparados por Edigarlos Vasquez</span> · edivasquez92@gmail.com · +57 304 456 4107</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const filters = [...document.querySelectorAll(".filter")];
+    const cards = [...document.querySelectorAll(".project-card")];
+    const emptyMessage = document.getElementById("no-results");
+
+    filters.forEach((filter) => {
+      filter.addEventListener("click", () => {
+        const category = filter.dataset.filter;
+        filters.forEach((item) => item.setAttribute("aria-pressed", String(item === filter)));
+        let visible = 0;
+        cards.forEach((card) => {
+          const show = category === "todos" || card.dataset.category === category;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        emptyMessage.classList.toggle("visible", visible === 0);
+      });
+    });
+  </script>
+</body>
+</html>

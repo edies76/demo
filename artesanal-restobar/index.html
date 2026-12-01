@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pizzas, cervezas y cócteles artesanales en el Centro Histórico de Santa Marta.">
+  <title>Artesanal Restobar · Santa Marta</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header" id="inicio">
+    <a class="brand" href="#inicio" aria-label="Artesanal Restobar, inicio"><span class="brand-name">artesanal<span class="brand-dot">.</span></span><span class="brand-sub">RESTOBAR · SANTA MARTA</span></a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+    <nav id="navigation" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a><a href="#carta">Menú</a><a href="#eventos">Arma tu evento</a><a href="#historia">Conócenos</a><a href="#contacto">Contáctanos</a><a class="nav-reserve" href="#reservar">Reservar <span>✳</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-photo" role="img" aria-label="Pizza artesanal recién horneada"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="asterisk">✳</span> SANTA MARTA, COLOMBIA <span class="eyebrow-line"></span> DESDE 2012</div>
+        <h1 id="hero-title">El fuego reúne.<br><em>La mesa</em> cuenta.</h1>
+        <p>Pizza artesanal, buenos tragos y el sabor de quedarte un rato más.</p>
+        <div class="hero-actions"><a class="button button-light" href="#carta">Explorar la carta <span>✳</span></a><a class="text-link" href="#reservar">Reserva tu mesa <span>↗</span></a></div>
+      </div>
+      <div class="hero-bottom"><span>COCINA QUE CUENTA UNA HISTORIA</span><span>BAJA Y DESCUBRE <span class="down">↓</span></span></div>
+      <div class="hero-stamp" aria-hidden="true"><span>HECHO CON</span><strong>fuego<br>& alma</strong><span>EN SANTA MARTA</span></div>
+    </section>
+    <div class="ticker" aria-hidden="true"><span>PIZZA AL FUEGO</span><b>✳</b><span>CERVEZA ARTESANAL</span><b>✳</b><span>BUENOS ENCUENTROS</span><b>✳</b><span>CÓCTELES DE LA CASA</span><b>✳</b></div>
+    <section class="intro section-pad" id="historia">
+      <div class="intro-label"><span class="small-label">UN LUGAR CON HISTORIA</span><span class="sun">✳</span></div>
+      <div class="intro-copy"><h2>Hay mesas que se convierten en <em>recuerdos.</em></h2><div class="intro-columns"><p>En el corazón del Centro Histórico, el fuego, la buena cocina y las conversaciones largas se encuentran desde 2012.</p><p>Somos un restobar especializado en pizzas, cervezas y cócteles artesanales. Un rincón samario para venir con hambre y quedarse por el ambiente.</p></div><a class="under-link" href="#contacto">Ven a conocernos <span>↗</span></a></div>
+    </section>
+    <section class="menu-section section-pad" id="carta">
+      <div class="section-heading"><div><span class="small-label">HECHO PARA DISFRUTAR SIN PRISA</span><h2>Una carta con <em>carácter.</em></h2></div><p>Del horno a la mesa, y de la barra a tu brindis. Encuentra algo para compartir.</p></div>
+      <div class="menu-note">✳ &nbsp; Carta de muestra del prototipo · Precios de referencia en COP</div>
+      <div class="menu-controls"><div class="filters" role="group" aria-label="Filtrar carta por categoría"><button class="active" data-filter="Todas">Todas</button><button data-filter="Entradas">Entradas</button><button data-filter="Pizzas">Pizzas</button><button data-filter="Para compartir">Para compartir</button><button data-filter="Cervezas">Cervezas</button><button data-filter="Cócteles">Cócteles</button><button data-filter="Postres">Postres</button></div><label class="search-label"><span class="sr-only">Buscar en la carta</span><input id="menu-search" type="search" placeholder="Buscar en la carta"><span aria-hidden="true">⌕</span></label></div>
+      <div class="menu-grid" id="menu-grid" aria-live="polite"></div><p class="no-results" hidden>No encontramos platos con esa búsqueda. Prueba otra palabra.</p>
+      <p class="menu-foot">Una buena historia siempre empieza con algo rico en la mesa. <a href="#reservar">Reserva tu lugar ↗</a></p>
+    </section>
+    <section class="feature" id="eventos">
+      <div class="feature-image"><img src="assets/restaurant.jpg" alt="Mesa iluminada en un restaurante acogedor"><div class="image-caption">ENCUENTROS QUE SE QUEDAN CONTIGO <span>✳</span></div></div>
+      <div class="feature-copy"><span class="small-label light-label">CELEBREMOS A TU MANERA</span><h2>Las mejores historias se celebran <em>juntos.</em></h2><p>Un cumpleaños, un grado, un matrimonio o simplemente una buena razón para reunirnos. Tenemos espacios privados y al aire libre, decoración personalizada y menús a medida.</p><a class="button button-light" href="#consulta-evento">Arma tu evento <span>✳</span></a><div class="feature-signature">hecho para celebrar <span>✳</span></div></div>
+    </section>
+    <section class="booking section-pad" id="reservar">
+      <div class="booking-intro"><span class="small-label">TE GUARDAMOS UN LUGAR</span><h2>Nos vemos <em>en la mesa.</em></h2><p>Cuéntanos cuándo vienes. Prepara tu solicitud y confírmala con nosotros por WhatsApp.</p><div class="booking-details"><span>✳</span><p>Calle 18 #2-72<br>Centro Histórico, Santa Marta</p></div></div>
+      <div class="form-wrap"><form id="reservation-form"><div class="form-title"><span>RESERVA TU MESA</span><span>01 / 02</span></div><div class="form-grid"><label>Fecha<input type="date" name="fecha" required></label><label>Hora<input type="time" name="hora" min="12:00" max="23:00" required></label><label>Personas<select name="personas" required><option value="">Selecciona</option><option>1 persona</option><option>2 personas</option><option>3 personas</option><option>4 personas</option><option>5 personas</option><option>6 personas</option><option>7 personas</option><option>8 personas</option><option>Más de 8 personas</option></select></label><label>Preferencia<select name="espacio" required><option value="">Selecciona</option><option>Interior</option><option>Patio / aire libre</option><option>Sin preferencia</option></select></label><label>Nombre<input name="nombre" autocomplete="name" placeholder="Tu nombre" required></label><label>Celular<input name="telefono" type="tel" autocomplete="tel" placeholder="Tu número de celular" required pattern="[0-9 ]{7,20}"></label><label class="full">¿Algo más que debamos saber? <span>(opcional)</span><textarea name="notas" rows="2" placeholder="Una ocasión especial, alguna preferencia..."></textarea></label></div><p class="form-error" id="reservation-error" role="alert"></p><button class="button button-dark" type="submit">Preparar reserva <span>✳</span></button><p class="form-disclaimer">La disponibilidad se confirma directamente por WhatsApp.</p></form><div class="success" id="reservation-success" hidden><span class="success-mark">✳</span><h3>Tu mesa está más cerca.</h3><p>Tu solicitud está lista. Envíanos el mensaje por WhatsApp para confirmar la disponibilidad.</p><a class="button button-dark" id="reservation-whatsapp" target="_blank" rel="noopener">Continuar a WhatsApp <span>✳</span></a><button class="reset-form" type="button" data-reset="reservation">Editar solicitud</button></div></div>
+    </section>
+    <section class="event-form-section section-pad" id="consulta-evento"><div><span class="small-label">OCASIONES ESPECIALES</span><h2>Hagamos algo <em>memorable.</em></h2><p>Cuéntanos tu idea y conversemos los detalles por WhatsApp.</p></div><div class="event-form-wrap"><form id="event-form"><div class="form-title"><span>CUÉNTANOS DE TU EVENTO</span><span>02 / 02</span></div><div class="form-grid"><label>Tipo de evento<select name="tipo" required><option value="">Selecciona</option><option>Cumpleaños</option><option>Grado</option><option>Matrimonio</option><option>Aniversario</option><option>Evento empresarial</option><option>Otro encuentro</option></select></label><label>Fecha<input type="date" name="fecha" required></label><label>Número de invitados<input type="number" name="invitados" min="1" max="500" placeholder="Ej. 25" required></label><label>Tu nombre<input name="nombre" placeholder="Tu nombre" required></label><label class="full">Cuéntanos tu idea<textarea name="idea" rows="2" placeholder="¿Qué tienes en mente?" required></textarea></label></div><button class="button button-dark" type="submit">Preparar consulta <span>✳</span></button></form><div class="success" id="event-success" hidden><span class="success-mark">✳</span><h3>¡Qué buen plan!</h3><p>Tu consulta está lista. Envíanosla por WhatsApp para conversar sobre tu celebración.</p><a class="button button-dark" id="event-whatsapp" target="_blank" rel="noopener">Continuar a WhatsApp <span>✳</span></a><button class="reset-form" type="button" data-reset="event">Editar consulta</button></div></div></section>
+    <section class="location section-pad" id="contacto"><div class="location-top"><div><span class="small-label light-label">EN EL CORAZÓN DE SANTA MARTA</span><h2>Siempre hay una<br><em>mesa para ti.</em></h2></div><div class="location-star">✳</div></div><div class="location-grid"><div><h3>ENCUÉNTRANOS</h3><p>Calle 18 #2-72<br>Centro Histórico<br>Santa Marta, Colombia</p><a href="https://www.google.com/maps/search/?api=1&query=Calle+18+%232-72+Centro+Hist%C3%B3rico+Santa+Marta+Colombia" target="_blank" rel="noopener">Cómo llegar ↗</a></div><div><h3>HORARIOS</h3><p>Lunes – Jueves <span>12:00 – 10:00 p.m.</span><br>Viernes – Sábado <span>12:00 – 11:00 p.m.</span><br>Domingo <span>12:00 – 9:00 p.m.</span></p></div><div><h3>HABLEMOS</h3><p><a href="https://wa.me/573135346382" target="_blank" rel="noopener">+57 313 534 6382 ↗</a><br><a href="mailto:info@artesanalrestobar.com">info@artesanalrestobar.com</a></p></div></div></section>
+  </main>
+  <footer><div class="footer-main"><a class="brand footer-brand" href="#inicio"><span class="brand-name">artesanal<span class="brand-dot">.</span></span><span class="brand-sub">RESTOBAR · SANTA MARTA</span></a><p>Cocina que cuenta una historia.</p><a href="#inicio">Volver arriba ↑</a></div><div class="credit">Prototipo interactivo preparado por Edigarlos Vasquez · <a href="mailto:edivasquez92@gmail.com">edivasquez92@gmail.com</a> · <a href="tel:+573044564107">+57 304 456 4107</a></div></footer>
+</body>
+</html>
