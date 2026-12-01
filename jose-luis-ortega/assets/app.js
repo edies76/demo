@@ -6,12 +6,11 @@
  if(search){let selected='todos';const update=()=>{const q=search.value.trim().toLocaleLowerCase('es');let count=0;items.forEach(item=>{const visible=(selected==='todos'||item.dataset.category===selected)&&item.textContent.toLocaleLowerCase('es').includes(q);item.hidden=!visible;if(visible)count++});document.querySelector('#empty-services').hidden=count>0};search.addEventListener('input',update);filters.forEach(btn=>btn.addEventListener('click',()=>{selected=btn.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===btn));update()}))}
  const hero=document.querySelector('.hero-track'),video=document.querySelector('.hero-video');
  if(hero&&video){
-  const desktop=matchMedia('(min-width: 1024px)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let frame=0,last=0,progress=0;
-  const target=()=>{const rect=hero.getBoundingClientRect();return Math.max(0,Math.min(1,-rect.top/Math.max(1,hero.offsetHeight-innerHeight)))};
-  const tick=now=>{frame=0;if(!desktop.matches||reduced.matches)return;const delta=last?Math.min((now-last)/500,1):0;last=now;const goal=target();progress+=(goal-progress)*delta;if(Number.isFinite(video.duration)&&video.duration>0){const t=Math.min(video.duration-.001,Math.max(0,progress*video.duration));if(Math.abs(video.currentTime-t)>.015)video.currentTime=t}if(Math.abs(goal-progress)>.0001)frame=requestAnimationFrame(tick);else last=0};
-  const update=()=>{if(desktop.matches&&!reduced.matches&&!frame)frame=requestAnimationFrame(tick)};
-  const configure=()=>{if(frame)cancelAnimationFrame(frame);frame=0;last=0;if(reduced.matches){video.pause();video.removeAttribute('autoplay');video.loop=false}else if(desktop.matches){video.pause();video.removeAttribute('autoplay');video.loop=false;update()}else{video.loop=true;video.autoplay=true;video.play().catch(()=>{})}};
+  const desktop=matchMedia('(min-width: 1024px) and (pointer: fine)'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),toggle=document.querySelector('.motion-toggle');
+  let frame=0;
+  const update=()=>{if(!desktop.matches||reduced.matches||frame)return;frame=requestAnimationFrame(()=>{frame=0;const rect=hero.getBoundingClientRect();const progress=Math.max(0,Math.min(1,-rect.top/Math.max(1,hero.offsetHeight-innerHeight)));if(Number.isFinite(video.duration)&&video.duration>0)video.currentTime=Math.min(video.duration-.001,progress*video.duration)})};
+  const configure=()=>{if(frame)cancelAnimationFrame(frame);frame=0;if(reduced.matches){video.pause();video.removeAttribute('autoplay');video.loop=false}else if(desktop.matches){video.pause();video.removeAttribute('autoplay');video.loop=false;update()}else{video.loop=true;video.autoplay=true;video.play().catch(()=>{});if(toggle)toggle.textContent='Pausar video'}};
+  toggle?.addEventListener('click',()=>{if(video.paused){video.play().then(()=>{toggle.textContent='Pausar video'}).catch(()=>{})}else{video.pause();toggle.textContent='Reproducir video'}});
   addEventListener('scroll',update,{passive:true});addEventListener('resize',update,{passive:true});video.addEventListener('loadedmetadata',update);desktop.addEventListener('change',configure);reduced.addEventListener('change',configure);configure();
  }
  const form=document.querySelector('#booking-form');if(!form)return;
