@@ -34,6 +34,23 @@ jobs:
             count=$((count+1))
           done < <(find . -type f -name '*.b64' -print0)
           echo "Restored $count binary files"
+      - name: Mirror isolated proposal paths
+        run: |
+          set -euo pipefail
+          copy_proposal() {
+            src="$1"
+            dest="$2"
+            rm -rf "$dest"
+            mkdir -p "$dest"
+            cp -a "$src"/. "$dest"/
+            echo "mirrored $src -> $dest"
+          }
+          copy_proposal la-casa-de-felipe propuesta-la-casa-de-felipe
+          copy_proposal constructora-java propuesta-constructora-java
+          copy_proposal jose-luis-ortega propuesta-jose-luis-ortega
+          copy_proposal rmbi-constructora propuesta-rmbi
+          copy_proposal hotel-abitti propuesta-hotel-abitti
+          copy_proposal caribe-inmobiliario propuesta-caribe-inmobiliario
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
